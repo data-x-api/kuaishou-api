@@ -21,7 +21,7 @@ SOURCE = "gh-kuaishou-api"
 SIGN_UP = f"https://dataxapi.com/zh/signin/?button={SOURCE}"
 ENDPOINT = "kuaishou.videos.search"
 PARAM = "query"
-PRICE = Decimal("0.02")  # 现价见 https://dataxapi.com/zh/apis/kuaishou/videos/search/
+PRICE = Decimal("0.02")  # 现价见 https://dataxapi.com/zh/apis/kuaishou/videos/search/?ref=gh-kuaishou-api
 
 
 def flatten(item: dict, prefix: str = "") -> dict:

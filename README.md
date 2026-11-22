@@ -2,41 +2,43 @@
 
 **快手数据 API · 快手视频搜索 · 快手评论采集 · 快手用户作品 · 快手热榜**
 
-这个仓库是 [DataXAPI](https://dataxapi.com/zh/?ref=gh-kuaishou-api) 的快手接口说明和能直接跑的脚本：8 个接口，一把 Key，按次付费，$0.002 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
+这个仓库是 [DataXAPI](https://dataxapi.com/zh/?ref=gh-kuaishou-api) 的快手接口说明和能直接跑的脚本：10 个接口，一把 Key，按次付费，$0.002 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
 
 [免费拿 Key：试用最多 333 次，不用绑卡](https://dataxapi.com/zh/signin/?button=gh-kuaishou-api) · [全部接口文档](https://dataxapi.com/zh/apis/?ref=gh-kuaishou-api) · [接进 AI（MCP）](#接进-aimcp) · [English](#english)
 
 最低充 $10，余额不过期；支持支付宝、微信支付和银行卡。
 
-## 全部 8 个接口
+## 全部 10 个接口
 
 ### 视频
 
 | 接口 | 拿到什么 | 价格 | 编号 |
 |---|---|---|---|
-| [快手视频搜索](https://dataxapi.com/zh/apis/kuaishou/videos/search/) | 按搜索词取一页快手作品，可按最新或最多点赞排序、按发布时间和视频时长筛选：文案、作者、播放数、互动数、发布时间、是视频还是图集，视频带时长。 | $0.02 一次 | `kuaishou.videos.search` |
-| [快手作品评论](https://dataxapi.com/zh/apis/kuaishou/videos/comments/list/) | 按作品编号取一页快手视频的一级评论：正文、评论者、点赞数、发布时间、IP 属地。 | $0.002 一次 | `kuaishou.videos.comments.list` |
-| [快手作品详情](https://dataxapi.com/zh/apis/kuaishou/videos/get/) | 按作品编号或链接取一条快手视频：文案、作者、播放数、互动数、发布时间。 | $0.002 一次 | `kuaishou.videos.get` |
+| [快手视频搜索](https://dataxapi.com/zh/apis/kuaishou/videos/search/?ref=gh-kuaishou-api) | 按搜索词取一页快手作品，可按最新或最多点赞排序、按发布时间和视频时长筛选：文案、作者、播放数、互动数、发布时间、是视频还是图集，视频带时长。 | $0.02 一次 | `kuaishou.videos.search` |
+| [快手作品评论](https://dataxapi.com/zh/apis/kuaishou/videos/comments/list/?ref=gh-kuaishou-api) | 按作品编号取一页快手视频的一级评论：正文、评论者、点赞数、发布时间、IP 属地。 | $0.002 一次 | `kuaishou.videos.comments.list` |
+| [快手作品详情](https://dataxapi.com/zh/apis/kuaishou/videos/get/?ref=gh-kuaishou-api) | 按作品编号或链接取一条快手视频：文案、作者、播放数、互动数、发布时间。 | $0.002 一次 | `kuaishou.videos.get` |
+| [快手视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/kuaishou/videos/transcript/get/?ref=gh-kuaishou-api) | 给一条快手视频的链接、分享文案或作品编号，返回视频里说的话：全文、每一句的起止时间和现成的 SRT 字幕，连同文案、作者和时长；可以区分说话人。每次收费，识别语音的另按视频分钟数收，没人说话不收。只接 5 分钟以内的视频。超过 5 分钟、2 小时以内的视频先回一个凭证（job），过一会儿带着它再调这个接口取文字，价格一样，只在取到文字时收。 | $0.002 一次 | `kuaishou.videos.transcript.get` |
+| [快手视频和图集下载地址](https://dataxapi.com/zh/apis/kuaishou/videos/media/get/?ref=gh-kuaishou-api) | 给一条快手视频或图集的编号、链接或分享文字，返回它的全部文件地址：视频的各档清晰度（带宽高、码率、大小和备用地址）和封面；图集给每张图片和配的音乐。地址不用带请求头，取不到了再调一次即可。 | $0.002 一次 | `kuaishou.videos.media.get` |
 
 ### 热榜和趋势
 
 | 接口 | 拿到什么 | 价格 | 编号 |
 |---|---|---|---|
-| [快手热榜](https://dataxapi.com/zh/apis/kuaishou/trends/list/) | 取快手热榜：50 个热点词连同平台置顶的条目，带名次和热度。 | $0.002 一次 | `kuaishou.trends.list` |
+| [快手热榜](https://dataxapi.com/zh/apis/kuaishou/trends/list/?ref=gh-kuaishou-api) | 取快手热榜：50 个热点词连同平台置顶的条目，带名次和热度。 | $0.002 一次 | `kuaishou.trends.list` |
 
 ### 评论
 
 | 接口 | 拿到什么 | 价格 | 编号 |
 |---|---|---|---|
-| [快手评论回复](https://dataxapi.com/zh/apis/kuaishou/comments/replies/list/) | 按评论编号和它所在的作品编号取一页这条评论下的回复：正文、回复者、点赞数、发布时间、IP 属地。 | $0.002 一次 | `kuaishou.comments.replies.list` |
+| [快手评论回复](https://dataxapi.com/zh/apis/kuaishou/comments/replies/list/?ref=gh-kuaishou-api) | 按评论编号和它所在的作品编号取一页这条评论下的回复：正文、回复者、点赞数、发布时间、IP 属地。 | $0.002 一次 | `kuaishou.comments.replies.list` |
 
 ### 账号
 
 | 接口 | 拿到什么 | 价格 | 编号 |
 |---|---|---|---|
-| [快手用户资料](https://dataxapi.com/zh/apis/kuaishou/users/get/) | 按用户编号取快手用户资料：显示名、快手号、简介、粉丝数、关注数、作品数、获赞总数、是否认证；完整档另有认证说明、IP 属地、性别、主页有没有快手小店。 | $0.02 一次 | `kuaishou.users.get` |
-| [快手用户搜索](https://dataxapi.com/zh/apis/kuaishou/users/search/) | 按搜索词取一页快手账号，可只看认证账号或正在直播的账号、按性别筛选、按粉丝数排序：用户编号、显示名、快手号、简介、粉丝数、是否认证。 | $0.02 一次 | `kuaishou.users.search` |
-| [快手用户作品](https://dataxapi.com/zh/apis/kuaishou/users/videos/list/) | 按用户编号取一页这个快手账号发布的视频，按最新或最热门排序：文案、播放数、互动数、发布时间。 | $0.02 一次 | `kuaishou.users.videos.list` |
+| [快手用户资料](https://dataxapi.com/zh/apis/kuaishou/users/get/?ref=gh-kuaishou-api) | 按用户编号取快手用户资料：显示名、快手号、简介、粉丝数、关注数、作品数、获赞总数、是否认证；完整档另有认证说明、IP 属地、性别、主页有没有快手小店。 | $0.02 一次 | `kuaishou.users.get` |
+| [快手用户搜索](https://dataxapi.com/zh/apis/kuaishou/users/search/?ref=gh-kuaishou-api) | 按搜索词取一页快手账号，可只看认证账号或正在直播的账号、按性别筛选、按粉丝数排序：用户编号、显示名、快手号、简介、粉丝数、是否认证。 | $0.02 一次 | `kuaishou.users.search` |
+| [快手用户作品](https://dataxapi.com/zh/apis/kuaishou/users/videos/list/?ref=gh-kuaishou-api) | 按用户编号取一页这个快手账号发布的视频，按最新或最热门排序：文案、播放数、互动数、发布时间。 | $0.02 一次 | `kuaishou.users.videos.list` |
 
 ## 真实返回长什么样
 
@@ -150,4 +152,4 @@ No platform account, cookie or QR login. Paid per call from $0.002; errors are n
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 720fc3ea8dadb865、价格版本 19；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-kuaishou-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 dc959672dd18e2d0、价格版本 21；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-kuaishou-api) 为准。</sub>
