@@ -17,7 +17,7 @@
 | [快手视频搜索](https://dataxapi.com/zh/apis/kuaishou/videos/search/?ref=gh-kuaishou-api) | 按搜索词取一页快手作品，可按最新或最多点赞排序、按发布时间和视频时长筛选：文案、作者、播放数、互动数、发布时间、是视频还是图集，视频带时长。 | $0.02 一次 | `kuaishou.videos.search` |
 | [快手作品评论](https://dataxapi.com/zh/apis/kuaishou/videos/comments/list/?ref=gh-kuaishou-api) | 按作品编号取一页快手视频的一级评论：正文、评论者、点赞数、发布时间、IP 属地。 | $0.002 一次 | `kuaishou.videos.comments.list` |
 | [快手作品详情](https://dataxapi.com/zh/apis/kuaishou/videos/get/?ref=gh-kuaishou-api) | 按作品编号或链接取一条快手视频：文案、作者、播放数、互动数、发布时间。 | $0.002 一次 | `kuaishou.videos.get` |
-| [快手视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/kuaishou/videos/transcript/get/?ref=gh-kuaishou-api) | 给一条快手视频的链接、分享文案或作品编号，返回视频里说的话：全文、每一句的起止时间和现成的 SRT 字幕，连同文案、作者和时长；可以区分说话人。每次收费，识别语音的另按视频分钟数收，没人说话不收。只接 5 分钟以内的视频。超过 5 分钟、2 小时以内的视频先回一个凭证（job），过一会儿带着它再调这个接口取文字，价格一样，只在取到文字时收。 | $0.002 一次 | `kuaishou.videos.transcript.get` |
+| [快手视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/kuaishou/videos/transcript/get/?ref=gh-kuaishou-api) | 给一条快手视频的链接、分享文案或作品编号，返回视频里说的话：全文、每一句的起止时间和现成的 SRT 字幕，连同文案、作者和时长；可以区分说话人。每次收费，识别语音的另按视频分钟数收，没人说话不收。5 分钟以内的视频直接返回文字；超过 5 分钟、2 小时以内的先回一个凭证（job），过一会儿带着它再调这个接口取文字，按实际分钟数收，只在取到文字时收。 | $0.002 一次 | `kuaishou.videos.transcript.get` |
 | [快手视频和图集下载地址](https://dataxapi.com/zh/apis/kuaishou/videos/media/get/?ref=gh-kuaishou-api) | 给一条快手视频或图集的编号、链接或分享文字，返回它的全部文件地址：视频的各档清晰度（带宽高、码率、大小和备用地址）和封面；图集给每张图片和配的音乐。地址不用带请求头，取不到了再调一次即可。 | $0.002 一次 | `kuaishou.videos.media.get` |
 
 ### 热榜和趋势
@@ -152,4 +152,4 @@ No platform account, cookie or QR login. Paid per call from $0.002; errors are n
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 dc959672dd18e2d0、价格版本 21；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-kuaishou-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 e43c3e964bcc3fc3、价格版本 21；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-kuaishou-api) 为准。</sub>
