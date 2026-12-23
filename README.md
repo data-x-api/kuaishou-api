@@ -2,13 +2,13 @@
 
 **快手数据 API · 快手视频搜索 · 快手评论采集 · 快手用户作品 · 快手热榜**
 
-这个仓库是 [DataXAPI](https://dataxapi.com/zh/?ref=gh-kuaishou-api) 的快手接口说明和能直接跑的脚本：10 个接口，一把 Key，按次付费，$0.002 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
+这个仓库是 [DataXAPI](https://dataxapi.com/zh/?ref=gh-kuaishou-api) 的快手接口说明和能直接跑的脚本：11 个接口，一把 Key，按次付费，$0.002 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
 
 [免费拿 Key：试用最多 333 次，不用绑卡](https://dataxapi.com/zh/signin/?button=gh-kuaishou-api) · [全部接口文档](https://dataxapi.com/zh/apis/?ref=gh-kuaishou-api) · [接进 AI（MCP）](#接进-aimcp) · [English](#english)
 
 最低充 $10，余额不过期；支持支付宝、微信支付和银行卡。
 
-## 全部 10 个接口
+## 全部 11 个接口
 
 ### 视频
 
@@ -39,6 +39,12 @@
 | [快手用户资料](https://dataxapi.com/zh/apis/kuaishou/users/get/?ref=gh-kuaishou-api) | 按用户编号取快手用户资料：显示名、快手号、简介、粉丝数、关注数、作品数、获赞总数、是否认证；完整档另有认证说明、IP 属地、性别、主页有没有快手小店。 | $0.02 一次 | `kuaishou.users.get` |
 | [快手用户搜索](https://dataxapi.com/zh/apis/kuaishou/users/search/?ref=gh-kuaishou-api) | 按搜索词取一页快手账号，可只看认证账号或正在直播的账号、按性别筛选、按粉丝数排序：用户编号、显示名、快手号、简介、粉丝数、是否认证。 | $0.02 一次 | `kuaishou.users.search` |
 | [快手用户作品](https://dataxapi.com/zh/apis/kuaishou/users/videos/list/?ref=gh-kuaishou-api) | 按用户编号取一页这个快手账号发布的视频，按最新或最热门排序：文案、播放数、互动数、发布时间。 | $0.02 一次 | `kuaishou.users.videos.list` |
+
+### 商城商品
+
+| 接口 | 拿到什么 | 价格 | 编号 |
+|---|---|---|---|
+| [快手小店热销榜](https://dataxapi.com/zh/apis/kuaishou/shop/products/trending/?ref=gh-kuaishou-api) | 取快手小店当前热销的 50 个商品：标题、价格、图片和店铺编号。 | $0.002 一次 | `kuaishou.shop.products.trending` |
 
 ## 真实返回长什么样
 
@@ -152,4 +158,4 @@ No platform account, cookie or QR login. Paid per call from $0.002; errors are n
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 ade5a521af1ab953、价格版本 118；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-kuaishou-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 973ccc0e2a65106f、价格版本 120；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-kuaishou-api) 为准。</sub>
