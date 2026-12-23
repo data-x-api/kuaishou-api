@@ -150,12 +150,119 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 ## English
 
-Kuaishou API: video search, video details, comments, users and hot list, through one key, paid per call.
+The Kuaishou API from DataXAPI searches videos and accounts on Kuaishou, the Chinese short-video app, by keyword and reads video details, comments, transcripts, an account's videos and the hot list as JSON. There are 11 endpoints from $0.002 a call, and you need no Kuaishou account. Errors are not charged.
 
-No platform account, cookie or QR login. Paid per call from $0.002; errors are not charged. Free trial: up to 333 calls, no card. [Get a key](https://dataxapi.com/signin/?button=gh-kuaishou-api) · [All endpoints](https://dataxapi.com/apis/?ref=gh-kuaishou-api) · MCP: `https://api.dataxapi.com/mcp`.
+[Get a key](https://dataxapi.com/signin/?button=gh-kuaishou-api) (free trial of up to 333 calls, no card) · [All endpoints](https://dataxapi.com/apis/?ref=gh-kuaishou-api) · [Prices](https://dataxapi.com/prices.json?ref=gh-kuaishou-api)
+
+### All 11 endpoints
+
+#### Videos
+
+| Endpoint | What you get | Price | ID |
+|---|---|---|---|
+| [Kuaishou video search](https://dataxapi.com/apis/kuaishou/videos/search/?ref=gh-kuaishou-api) | Search Kuaishou posts by terms, a page at a time, sorted newest or most liked first and filtered by time posted and video length: caption, author, play and engagement counts, time posted, whether it is a video or a photo set, and a video's length. | $0.02 a call | `kuaishou.videos.search` |
+| [Kuaishou video comments](https://dataxapi.com/apis/kuaishou/videos/comments/list/?ref=gh-kuaishou-api) | Get a page of top-level comments on a Kuaishou video: text, commenter, likes, time posted, IP location. | $0.002 a call | `kuaishou.videos.comments.list` |
+| [Kuaishou video detail](https://dataxapi.com/apis/kuaishou/videos/get/?ref=gh-kuaishou-api) | Get one Kuaishou video by ID or link: caption, author, play and engagement counts, time posted. | $0.002 a call | `kuaishou.videos.get` |
+| [Kuaishou video transcript (video to text)](https://dataxapi.com/apis/kuaishou/videos/transcript/get/?ref=gh-kuaishou-api) | Give a Kuaishou video's link, share text or ID and get what is said in it: the whole text, each sentence with its start and end time, and ready SRT subtitles, with the caption, author and length; speakers can be told apart. Charged a call, plus by the minute of video when its speech is recognised. A video of up to 5 minutes comes back as text; one over 5 minutes and up to 2 hours is answered at once with a job: call again with it a little later for the text, charged by its actual minutes and only when the text is delivered. | $0.002 a call, plus $0.0038 a minute of video | `kuaishou.videos.transcript.get` |
+| [Kuaishou video downloader](https://dataxapi.com/apis/kuaishou/videos/media/get/?ref=gh-kuaishou-api) | Give a Kuaishou video or photo set by ID, link or share text and get the address of every file it has: the video in each quality (with width, height, bit rate, size and backup addresses) and its cover; for a photo set, each picture and the music under it. The addresses need no headers; once one stops working, another call gives new ones. | $0.002 a call | `kuaishou.videos.media.get` |
+
+#### Accounts
+
+| Endpoint | What you get | Price | ID |
+|---|---|---|---|
+| [Kuaishou user profile](https://dataxapi.com/apis/kuaishou/users/get/?ref=gh-kuaishou-api) | Get a Kuaishou user's profile by user ID: name, handle, bio, follower, following and post counts, total likes, verification; in the full view also what the badge says, the IP location, gender, and whether the profile has a Kuaishou store. | $0.02 a call | `kuaishou.users.get` |
+| [Kuaishou user search](https://dataxapi.com/apis/kuaishou/users/search/?ref=gh-kuaishou-api) | Search Kuaishou accounts by terms, a page at a time, with only verified accounts or only those live now, by gender, or ordered by followers: user ID, display name, handle, bio, follower count, verification. | $0.02 a call | `kuaishou.users.search` |
+| [Kuaishou user videos](https://dataxapi.com/apis/kuaishou/users/videos/list/?ref=gh-kuaishou-api) | Get a page of the videos a Kuaishou account has posted, newest or most popular first: caption, play and engagement counts, time posted. | $0.02 a call | `kuaishou.users.videos.list` |
+
+#### Comments
+
+| Endpoint | What you get | Price | ID |
+|---|---|---|---|
+| [Kuaishou comment replies](https://dataxapi.com/apis/kuaishou/comments/replies/list/?ref=gh-kuaishou-api) | Get a page of the replies under a Kuaishou comment, by the comment's ID and its video's ID: text, replier, likes, time posted, IP location. | $0.002 a call | `kuaishou.comments.replies.list` |
+
+#### Trends and hot lists
+
+| Endpoint | What you get | Price | ID |
+|---|---|---|---|
+| [Kuaishou hot list](https://dataxapi.com/apis/kuaishou/trends/list/?ref=gh-kuaishou-api) | Get Kuaishou's hot list: 50 trending terms and whatever the platform pins above them, with rank and heat. | $0.002 a call | `kuaishou.trends.list` |
+
+#### Shop products
+
+| Endpoint | What you get | Price | ID |
+|---|---|---|---|
+| [Kuaishou shop best sellers](https://dataxapi.com/apis/kuaishou/shop/products/trending/?ref=gh-kuaishou-api) | Get the 50 products selling best in Kuaishou shops now: title, price, images and shop ID. | $0.002 a call | `kuaishou.shop.products.trending` |
+
+### Quick start
+
+[Create a key](https://dataxapi.com/signin/?button=gh-kuaishou-api), then:
+
+```bash
+export DATAXAPI_API_KEY=dx_...
+curl -G "https://api.dataxapi.com/v1/kuaishou/videos/search" \
+  -H "Authorization: Bearer $DATAXAPI_API_KEY" \
+  --data-urlencode 'query=露营装备'
+```
+
+The same call in Python:
+
+```python
+# pip install dataxapi
+from dataxapi import DataXAPI
+
+dx = DataXAPI()  # reads DATAXAPI_API_KEY
+result = dx.kuaishou.videos.search(query="露营装备")
+print(result["data"])
+```
+
+Every endpoint answers in one shape: a list in `data.items` or one object in `data.item`, the next page in `page.next_cursor`, what the call cost in `meta.billing.amount`. A field the platform does not give is `null` and named in `meta.unavailable`.
+
+### Use it in Claude, Cursor or ChatGPT (MCP)
+
+Claude Code:
+
+```bash
+claude mcp add --transport http --scope user dataxapi https://api.dataxapi.com/mcp --header "Authorization: Bearer $DATAXAPI_API_KEY"
+```
+
+Cursor, in `~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "dataxapi": {
+      "url": "https://api.dataxapi.com/mcp",
+      "headers": {
+        "Authorization": "Bearer dx_..."
+      }
+    }
+  }
+}
+```
+
+ChatGPT and Claude on the web or desktop: add a custom connector with the address `https://api.dataxapi.com/mcp` and sign in to DataXAPI when asked. No key to paste.
+
+Then ask in plain words, for example: "Find Kuaishou videos about camping gear and list the five with the most likes." Your AI can look up endpoints and prices free before it spends anything.
+
+### Questions
+
+**Do I need a Kuaishou account?**
+
+No. One DataXAPI key is all you need. You sign up with an email address or a Google account.
+
+**Am I charged when a call fails?**
+
+No, errors are not charged. `meta.billing.amount` in each answer is what that call cost, in US dollars.
+
+**How do I get the next page?**
+
+Where an answer has a `page.next_cursor`, send it back as `cursor` with the same parameters. Each page is a call of its own.
+
+**How is this different from the Kuaishou open platform?**
+
+The [open platform](https://open.kuaishou.com/platformDocs/newGuide/entry) asks for company certification before you can create an app, and its [video interfaces](https://open.kuaishou.com/platformDocs/openAbility/contentManagement/searchForVideos) read the authorising user's own videos. DataXAPI reads public videos by keyword, and any video's details and comments.
 
 ## License
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 2fc4129fe827083f、价格版本 121；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-kuaishou-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 903644e396e7436a、价格版本 131；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-kuaishou-api) 为准。</sub>
