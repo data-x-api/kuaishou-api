@@ -105,6 +105,10 @@ curl -G "https://api.dataxapi.com/v1/kuaishou/videos/search" \
 |---|---|---|
 | [quickstart.py](examples/quickstart.py) | 取几页结果，存成 CSV | `cd examples && python3 quickstart.py 露营装备` |
 
+更完整的小工具：
+
+- [data-x-api/bulk-video-transcripts](https://github.com/data-x-api/bulk-video-transcripts)：批量把快手视频转成文字：贴一批链接或给一个博主，每条一份逐字稿，另有总表
+
 ## 接进 AI（MCP）
 
 Claude Code：
@@ -265,4 +269,4 @@ The [open platform](https://open.kuaishou.com/platformDocs/newGuide/entry) asks 
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 3e91a9267e4d952f、价格版本 133；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-kuaishou-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 4e34a985f1009b3f、价格版本 144；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-kuaishou-api) 为准。</sub>
