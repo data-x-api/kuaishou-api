@@ -109,31 +109,31 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 ### 快手数据接口有哪些？视频、用户、评论怎么取
 
-快手开放平台读的是授权用户自己的视频，文档里没有评论和搜索接口；要按关键词找视频、读任一作品的详情和评论、任一账号的作品，用第三方数据接口。DataXAPI 有十几个快手接口：作品详情和评论一次 $0.002，视频搜索一页 $0.02。
+快手开放平台读的是授权用户自己的视频，文档里没有评论和搜索接口；要按关键词找视频、读任一作品的详情和评论、任一账号的作品，用第三方数据接口。DataXAPI 有十几个快手接口：作品详情和评论一次 $0.002，视频搜索一页 $0.02。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 完整说明：https://dataxapi.com/zh/answers/kuaishou-data-apis/?ref=gh-kuaishou-api
 
 ### 快手达人怎么找？按粉丝数排、只看认证或正在直播的账号、按性别筛
 
-1 次调用一页 20 个：kuaishou.users.search 传关键词，sort=most_followers 按粉丝从多到少，filter=verified 只要认证账号、filter=live 只要正在直播的，gender 按性别筛，$0.02 一页；再用 kuaishou.users.get 看 IP 属地和有没有快手小店。
+1 次调用一页 20 个：kuaishou.users.search 传关键词，sort=most_followers 按粉丝从多到少，filter=verified 只要认证账号、filter=live 只要正在直播的，gender 按性别筛，$0.02 一页；再用 kuaishou.users.get 看 IP 属地和有没有快手小店。DataXAPI 有十几个快手接口，一次 $0.002 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 完整说明：https://dataxapi.com/zh/answers/kuaishou-find-creators/?ref=gh-kuaishou-api
 
 ### 快手作品 ID、用户 ID 怎么找？短链接怎么转
 
-作品编号是作品网页链接 kuaishou.com/short-video/ 后面 3x 开头的那一段；用户编号是一串数字，不是快手号。手里只有 v.kuaishou.com 短链接或整段分享文字，原样交给 DataXAPI 的作品详情接口就行，一次 $0.002，返回里带作品编号和作者编号。
+作品编号是作品网页链接 kuaishou.com/short-video/ 后面 3x 开头的那一段；用户编号是一串数字，不是快手号。手里只有 v.kuaishou.com 短链接或整段分享文字，原样交给 DataXAPI 的作品详情接口就行，一次 $0.002，返回里带作品编号和作者编号。DataXAPI 有十几个快手接口，一次 $0.002 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 完整说明：https://dataxapi.com/zh/answers/kuaishou-video-user-id/?ref=gh-kuaishou-api
 
 ### 快手 did、kww 是什么
 
-截至 2026 年，did 是快手网页版上的一个 Cookie，kww 是它部分请求上带的值。我们没有查到快手的公开说明；有文章把 did 说成设备编号，有个开源客户端发送的 kww 取自名为 kwfv1 的 Cookie。用数据接口都不用处理：一条视频详情 $0.002。
+截至 2026 年，did 是快手网页版上的一个 Cookie，kww 是它部分请求上带的值。我们没有查到快手的公开说明；有文章把 did 说成设备编号，有个开源客户端发送的 kww 取自名为 kwfv1 的 Cookie。用数据接口都不用处理：一条视频详情 $0.002。DataXAPI 有十几个快手接口，一次 $0.002 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 完整说明：https://dataxapi.com/zh/answers/kuaishou-did-kww/?ref=gh-kuaishou-api
 
 ### 快手 MCP：在 Claude、Cursor 里查快手数据
 
-DataXAPI 的 MCP 服务里有十几个快手接口：视频和账号搜索、作品详情、评论和回复、账号作品、热榜。接进 Claude、Cursor 或 ChatGPT 后用一句话查，不用你的快手账号和设备，作品详情一次 $0.002。
+DataXAPI 的 MCP 服务里有十几个快手接口：视频和账号搜索、作品详情、评论和回复、账号作品、热榜。接进 Claude、Cursor 或 ChatGPT 后用一句话查，不用你的快手账号和设备，作品详情一次 $0.002。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 完整说明：https://dataxapi.com/zh/answers/kuaishou-mcp/?ref=gh-kuaishou-api
 
@@ -166,4 +166,4 @@ DataXAPI 的 MCP 服务里有十几个快手接口：视频和账号搜索、作
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 2ab257e9aaf88344、价格版本 161；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-kuaishou-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 bcc5f20474afd972、价格版本 169；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-kuaishou-api) 为准。</sub>
